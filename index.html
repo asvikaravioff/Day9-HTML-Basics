@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Background Color Changer</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: lightgray;
+            padding-top: 100px;
+            transition: 0.5s;
+        }
+
+        h1 {
+            color: black;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        #red {
+            background-color: red;
+        }
+
+        #green {
+            background-color: green;
+        }
+
+        #blue {
+            background-color: blue;
+        }
+
+        #yellow {
+            background-color: goldenrod;
+        }
+
+        #reset {
+            background-color: black;
+        }
+
+        #random {
+            background-color: purple;
+        }
+
+        #result {
+            margin-top: 25px;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 50px 15px;
+            }
+
+            button {
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Background Color Changer</h1>
+
+    <p>Click the buttons to change the background color.</p>
+
+    <button id="red">Red</button>
+    <button id="green">Green</button>
+    <button id="blue">Blue</button>
+    <button id="yellow">Yellow</button>
+    <button id="reset">Reset</button>
+    <button id="random">Random Color</button>
+
+    <div id="result">Selected Color: Original</div>
+
+    <script>
+
+        let result = document.getElementById("result");
+
+        function changeColor(color) {
+            document.body.style.backgroundColor = color;
+            result.innerHTML = "Selected Color: " + color;
+        }
+
+        document.getElementById("red").addEventListener("click", function() {
+            changeColor("red");
+        });
+
+        document.getElementById("green").addEventListener("click", function() {
+            changeColor("green");
+        });
+
+        document.getElementById("blue").addEventListener("click", function() {
+            changeColor("blue");
+        });
+
+        document.getElementById("yellow").addEventListener("click", function() {
+            changeColor("yellow");
+        });
+
+        document.getElementById("reset").addEventListener("click", function() {
+            changeColor("lightgray");
+            result.innerHTML = "Selected Color: Original";
+        });
+
+        document.getElementById("random").addEventListener("click", function() {
+            let color = "#" + Math.floor(Math.random() * 16777215)
+                .toString(16).padStart(6, "0");
+
+            changeColor(color);
+        });
+
+    </script>
+
+</body>
+</html>
